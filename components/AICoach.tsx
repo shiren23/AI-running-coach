@@ -38,11 +38,12 @@ const AICoach: React.FC<AICoachProps> = ({ runs, health }) => {
     if (!chatInput.trim()) return;
 
     const userMsg = chatInput;
-    setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
+    const currentMessages = [...messages, { role: 'user' as const, text: userMsg }];
+    setMessages(currentMessages);
     setChatInput('');
 
     try {
-      const response = await getCoachChat([], userMsg);
+      const response = await getCoachChat(currentMessages, userMsg);
       setMessages(prev => [...prev, { role: 'coach', text: response || '教练正在思考...' }]);
     } catch (e) {
       setMessages(prev => [...prev, { role: 'coach', text: '抱歉，网络连接出了一点问题。' }]);
