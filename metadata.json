@@ -1,0 +1,7 @@
+{
+  "name": "PulseAI - Pro Runner Insights",
+  "description": "An AI-native platform for runners that integrates wearable data with Gemini to provide professional workout analysis, recovery advice, and personalized training plans.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
